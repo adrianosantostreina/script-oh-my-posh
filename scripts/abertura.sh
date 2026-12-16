@@ -141,57 +141,81 @@ matrix() {
 }
 
 # ---------------------------------------------------------------- Batcave
-# Silhueta preta contra a nevoa. Cada caractere vale 2 pixels empilhados (ASCII por causa do mawk):
-#   # = os dois   ^ = so o de cima   _ = so o de baixo
+# Silhueta preta contra a nevoa. Cada digito hexadecimal e um caractere da tela dividido em 2x2:
+#   1 = cima/esquerda, 2 = cima/direita, 4 = baixo/esquerda, 8 = baixo/direita (f = cheio, . = nevoa)
 MORCEGO=(
-  '                                                                            '
-  '      _____________________                      _____________________      '
-  '        ^^#################_        #  #        _#################^^        '
-  '           ^################_       ####       _################^           '
-  '             ^##################___######___##################^             '
-  '               ##############################################               '
-  '               ##############################################               '
-  '               ##############################################               '
-  '               ^^^^^^^^^^^^######################^^^^^^^^^^^^               '
-  '                              ^^############^^                              '
-  '                                  ^######^                                  '
-  '                                    ####                                    '
-  '                                     ##                                     '
-  '                                                                            '
-  '                                                                            '
+  '............................................................................'
+  '............................................................................'
+  '......33bffffffffffffffffff4........4..8........8ffffffffffffffffff733......'
+  '..........3bffffffffffffffff........fccf........ffffffffffffffff73..........'
+  '............2bfffffffffffffffccc4.8cffffc4.8cccfffffffffffffff71............'
+  '..............bffffffffffffffffffffffffffffffffffffffffffffff7..............'
+  '...............ffffffffffffffffffffffffffffffffffffffffffffff...............'
+  '...............affffffffffffffffffffffffffffffffffffffffffff5...............'
+  '...............effffffffffffffffffffffffffffffffffffffffffffd...............'
+  '...........................333ffffffffffffffff333...........................'
+  '................................2bffffffff71................................'
+  '...................................bffff7...................................'
+  '....................................2ff1....................................'
+  '.....................................21.....................................'
+  '............................................................................'
+  '............................................................................'
 )
 
+# fundo : pergunta ao terminal a cor de fundo (OSC 11), para a nevoa se dissolver nela.
+# O pedido \e[c vem junto porque todo terminal responde a ele: se a cor nao vier, nao ficamos esperando.
+FUNDO='13 13 15'
+fundo() {
+  local antes resp='' ch
+  [ -t 0 ] || return
+  antes=$(stty -g) || return
+  stty -echo -icanon min 0 time 0
+  printf '\e]11;?\e\\\e[c'
+  while IFS= read -rsn1 -t 0.5 ch; do
+    resp+=$ch
+    [[ $resp == *$'\e[?'*c ]] && break
+  done
+  stty "$antes"
+  if [[ $resp =~ rgb:([0-9a-fA-F]{2})[0-9a-fA-F]*/([0-9a-fA-F]{2})[0-9a-fA-F]*/([0-9a-fA-F]{2}) ]]; then
+    FUNDO="$((16#${BASH_REMATCH[1]})) $((16#${BASH_REMATCH[2]})) $((16#${BASH_REMATCH[3]}))"
+  fi
+}
+
 # cenas INTENSIDADE:R:G:B ... : um quadro por argumento, separados por \x1e.
-# A nevoa clareia em volta do morcego; a intensidade (0 a 100) e a cor fazem o relampago.
+# A intensidade (0 a 100) e a cor da nevoa fazem o relampago.
 cenas() {
   local IFS=$'\n'
-  printf '%s\n' "${MORCEGO[@]}" | awk -v cenas="$*" '
+  printf '%s\n' "${MORCEGO[@]}" | awk -v cenas="$*" -v fundo="$FUNDO" '
     function luz(x, y,   dx, dy, r) {
       dx = (x - (W + 1) / 2) / (W / 2); if (dx < 0) dx = -dx
       dy = (y - (H + 1) / 2) / (H / 2); if (dy < 0) dy = -dy
-      r = (dx ^ 2.6 + dy ^ 2.6) ^ (1 / 2.6)
-      return r >= 1 ? 0 : (1 - r) ^ 0.6
+      r = (dx ^ 2.8 + dy ^ 2.8) ^ (1 / 2.8)
+      return r >= 1 ? 0 : (1 - r) ^ 0.95
     }
-    function rgb(f, k) {      # f < 0 = morcego
-      if (f < 0) return "0;0;0"
+    function rgb(f) {
       f = f * k
-      return int(13 + (cr - 13) * f) ";" int(13 + (cg - 13) * f) ";" int(15 + (cb - 15) * f)
+      return int(b0[1] + (cr - b0[1]) * f) ";" int(b0[2] + (cg - b0[2]) * f) ";" int(b0[3] + (cb - b0[3]) * f)
     }
-    { l[NR] = $0; if (length($0) > W) W = length($0) }
+    { l[NR] = $0; W = length($0) }
     END {
+      split(fundo, b0, " "); split("▘ ▝ ▀ ▖ ▌ ▞ ▛ ▗ ▚ ▐ ▜ ▄ ▙ ▟ █", g, " ")
       H = NR * 2; n = split(cenas, q, "\n")
       for (y = 1; y <= NR; y++) for (x = 1; x <= W; x++) {
-        c = substr(l[y], x, 1)
-        a[y, x] = (c == "#" || c == "^") ? -1 : luz(x, 2 * y - 1)
-        b[y, x] = (c == "#" || c == "_") ? -1 : luz(x, 2 * y)
+        m[y, x] = index("123456789abcdef", substr(l[y], x, 1))
+        a[y, x] = luz(x, 2 * y - 1); b[y, x] = luz(x, 2 * y)
       }
       for (i = 1; i <= n; i++) {
         split(q[i], p, ":"); k = p[1] / 100; cr = p[2]; cg = p[3]; cb = p[4]
         for (y = 1; y <= NR; y++) {
           s = "\033[0m\033[2K"; ant = ""
           for (x = 1; x <= W; x++) {
-            if (k == 0 || (a[y, x] == 0 && b[y, x] == 0)) { cel = "\033[0m"; ch = " " }
-            else { cel = "\033[38;2;" rgb(a[y, x], k) ";48;2;" rgb(b[y, x], k) "m"; ch = "▀" }
+            t = m[y, x]; c = a[y, x]; e = b[y, x]
+            if (k == 0 || (t == 0 && c == 0 && e == 0)) { cel = "\033[0m"; ch = " " }
+            else if (t == 0) { cel = "\033[38;2;" rgb(c) ";48;2;" rgb(e) "m"; ch = "▀" }
+            else {
+              f = t == 3 ? e : t == 12 ? c : (c + e) / 2
+              cel = "\033[38;2;0;0;0;48;2;" rgb(f) "m"; ch = g[t]
+            }
             if (cel != ant) { s = s cel; ant = cel }
             s = s ch
           }
@@ -203,18 +227,19 @@ cenas() {
 }
 
 batcave() {
-  local i c l alt=${#MORCEGO[@]} larg=${#MORCEGO[0]} final=85:105:122:145 f
+  local i c alt=${#MORCEGO[@]} larg=${#MORCEGO[0]} final=100:118:136:160 f
   local -a quadros tempo=(0.25 0.05 0.05 0.16 0.05 0.06 0.07 0.08 0.1 0.06 0.06 0.06 0.06)
   if [ "$COLUNAS" -le "$larg" ] || [ "$LINHAS" -lt $((alt + 4)) ]; then
-    cor c 105 122 145; printf '%sBATCAVE%s\n' "$c" "$R"; return
+    cor c 118 136 160; printf '%sBATCAVE%s\n' "$c" "$R"; return
   fi
+  fundo
   if [ "$FIXA" = 1 ]; then
     f=$(cenas "$final"); printf '%s\n' "${f%$'\n\x1e'}"
   else
     # escuro, relampago, escuro, segundo relampago, e a nevoa volta devagar
     mapfile -d $'\x1e' -t quadros < <(cenas 0:0:0:0 100:215:225:240 45:170:185:205 0:0:0:0 \
-      100:215:225:240 70:190:200:220 45:150:165:185 25:120:135:155 12:105:122:145 \
-      25:105:122:145 40:105:122:145 55:105:122:145 70:105:122:145 "$final")
+      100:215:225:240 70:190:200:220 45:150:165:185 25:130:145:165 12:118:136:160 \
+      30:118:136:160 48:118:136:160 66:118:136:160 84:118:136:160 "$final")
     printf '\e[?25l'
     for i in "${!tempo[@]}"; do
       printf '%s\e[%dA' "${quadros[i]}" "$alt"

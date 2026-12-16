@@ -321,6 +321,7 @@ Um desenho por instância do WSL, mostrado antes do banner, para saber na hora q
 | qualquer outra | nada |
 
 - Qualquer tecla pula a animação.
+- Na Batcave, o script pergunta ao terminal a cor de fundo (OSC 11) para a névoa se dissolver nela. Sem resposta, assume o preto do esquema `Batcave`.
 - `ABERTURA=fixa` mostra só o desenho, sem animação; `ABERTURA=nao` desliga. Coloque o `export` no `~/.profile`, antes da chamada.
 - No VS Code sai sem animação; no tmux e fora de terminal interativo não aparece.
 - Para ver em qualquer lugar: `abertura.sh matrix` ou `abertura.sh batcave`.
