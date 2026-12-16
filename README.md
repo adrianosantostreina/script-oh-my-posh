@@ -298,6 +298,30 @@ O mouse fica ligado: no Windows Terminal, para **selecionar e copiar texto**, se
 
 ---
 
+## 🦇 Abertura por instância (`scripts/abertura.sh`)
+
+Um desenho por instância do WSL, mostrado antes do banner, para saber na hora qual Linux abriu:
+
+| Instância | Desenho |
+|---|---|
+| nome com `Matrix` | chuva de código e o letreiro MATRIX (~2,5 s) |
+| nome com `Batcave` | o morcego abrindo as asas (~0,7 s) |
+| qualquer outra | nada |
+
+- Qualquer tecla pula a animação.
+- `ABERTURA=fixa` mostra só o desenho, sem animação; `ABERTURA=nao` desliga. Coloque o `export` no `~/.profile`, antes da chamada.
+- No VS Code sai sem animação; no tmux e fora de terminal interativo não aparece.
+- Para ver em qualquer lugar: `abertura.sh matrix` ou `abertura.sh batcave`.
+
+**Instalar:** copie para `~/scripts/` e chame no `~/.profile`, na linha anterior à do `info.sh`:
+
+```bash
+cp ~/script-oh-my-posh/scripts/abertura.sh ~/scripts/ && chmod +x ~/scripts/abertura.sh
+[ -x "$HOME/scripts/abertura.sh" ] && "$HOME/scripts/abertura.sh"   # esta linha vai no ~/.profile
+```
+
+---
+
 ## 🔤 Instalação Geral — Fontes Nerd
 
 Para todos os terminais é necessário instalar uma **Nerd Font**.
