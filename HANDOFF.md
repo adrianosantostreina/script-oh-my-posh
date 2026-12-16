@@ -10,6 +10,8 @@ Personalização completa de terminais do Adriano, publicada até a release **v1
 
 **16/12/2026:** os Ubuntu 22 e 24.04 foram migrados para duas instâncias 26.04, `Ubuntu-26-Matrix` (usuário `neo`) e `Ubuntu-26-Batcave` (usuário `batman`). Tema, banner e tmux foram junto e abrem certo. O `settings.json` do Windows Terminal ganhou os dois perfis, com as cores do 22 e do 24, e o `Hermes-Ensaio` saiu. Detalhes da migração no `HANDOFF.md` do projeto `ASA-WSL` (fora deste repositório).
 
+No mesmo dia entrou a abertura por instância (`scripts/abertura.sh`, instalada como **cópia** em `~/scripts/` da Matrix e da Batcave e chamada no `~/.profile` antes do `info.sh`): chuva de código na Matrix (aprovada pelo Adriano) e silhueta do morcego com relâmpago na Batcave, a partir do logo que ele enviou.
+
 ## Onde cada coisa está instalada (estado fora do repositório)
 
 | Local | O que tem |
@@ -30,7 +32,7 @@ Windows chama o `info.sh` **direto do repo** (`D:\6. Meus Projetos Pessoais\scri
 - **Compacto:** `usuario\..\pasta\ branch *`, sem blocos de fundo, só letras coloridas, paleta Night Owl. Em sessão SSH mostra o host (amarelo) para não rodar comando na máquina errada.
 - **Banner único:** um `info.sh` que reconhece Linux e Windows. PowerShell e CMD o chamam pelo `bash.exe` em vez de ter versão nativa (CIM custa ~1,8 s e duplicaria código). CMD fica no `commandline` do perfil do Windows Terminal; **não** usar `AutoRun` do registro (roda em todo `cmd /c`).
 - **"93% de transparência"** = campo `opacity: 93` do Windows Terminal (100 = sólido).
-- **Cores por perfil (Windows Terminal):** Ubuntu 22 rosa-escuro `#2A0A20`, Ubuntu 24 azul-noite `#011627`, PowerShell azul `#153369`, CMD carvão `#0C0C0C` (âmbar foi rejeitado: "ficou zuado"), VPS vermelho-escuro `#2E0B0B` (vermelho de propósito: produção).
+- **Cores por perfil (Windows Terminal):** Ubuntu 22 rosa-escuro `#2A0A20`, Ubuntu 24 azul-noite `#011627`, PowerShell azul `#153369`, CMD carvão `#0C0C0C` (âmbar foi rejeitado: "ficou zuado"), VPS vermelho-escuro `#2E0B0B` (vermelho de propósito: produção). Em 16/12/2026 a Matrix passou para verde-escuro `#03150A` e a Batcave para preto `#0D0D0F`; as cores anteriores eram as do Ubuntu 22 e do 24, e o README ensina a voltar.
 - **Painel lateral:** o Windows Terminal só aceita largura em **porcentagem** (`splitPane.size`; `resizePane` só move a divisória um passo). Por isso duas ações (20% janela normal, `Ctrl+Alt+G`; 11% tela cheia, `Ctrl+Alt+Shift+G`) e o `painel.sh` se adapta à largura que tiver.
 - **Banner do Windows:** `MemFree` do `/proc/meminfo` (o Windows não expõe "disponível"), então a RAM parece mais cheia que no Gerenciador de Tarefas. Em IDE só uma linha; completo só no Windows Terminal.
 - **Ícones:** só carregam via `ms-appdata:///local/icons/...`; arquivo numa pasta do usuário (`.terminal-icons`) o Windows Terminal não leu.

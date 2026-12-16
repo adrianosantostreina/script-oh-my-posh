@@ -197,8 +197,10 @@ Backup da configuração em [`windows-terminal/settings.json`](windows-terminal/
 
 | Perfil | Fundo | Observação |
 |--------|-------|------------|
-| Ubuntu-26-Matrix, Ubuntu ZSH Quick Term e Ubuntu 22 | rosa-escuro `#2A0A20` | a Matrix recebeu os dados do Ubuntu 22; o ZSH abre na Matrix |
-| Ubuntu-26-Batcave e Ubuntu-24.04 | azul-noite `#011627` | a Batcave recebeu os dados do Ubuntu 24.04 |
+| Ubuntu-26-Matrix e Ubuntu ZSH Quick Term | verde-escuro `#03150A` | o ZSH abre na Matrix |
+| Ubuntu 22 | rosa-escuro `#2A0A20` | instância antiga |
+| Ubuntu-26-Batcave | preto `#0D0D0F` | |
+| Ubuntu-24.04 | azul-noite `#011627` | instância antiga |
 | Windows PowerShell | azul `#153369` | |
 | Prompt de comando (CMD) | carvão `#0C0C0C` | roda o banner `info.sh` ao abrir |
 | VPS Hostinger | vermelho-escuro `#2E0B0B` | `ssh vps`; vermelho para lembrar que é produção |
@@ -207,6 +209,16 @@ Backup da configuração em [`windows-terminal/settings.json`](windows-terminal/
 - Menu da seta para baixo: Git Bash, Git Bash + Painel (as duas ações), Ubuntu-26-Matrix, Ubuntu-26-Batcave, Ubuntu ZSH, Ubuntu 22, Ubuntu-24.04, separador, **VPS Hostinger**, separador, PowerShell, CMD e o restante.
 - Atalhos `Ctrl+Shift+1` a `9`: seguem a ordem dos perfis em `profiles.list`, não a do menu. Matrix é o 4, Batcave o 7 e VPS o 9.
 - Paleta Night Owl em todos os esquemas (`schemes` no arquivo).
+
+**Cores anteriores da Matrix e da Batcave** (trocadas em 16/12/2026). Os esquemas antigos continuam no arquivo, porque os perfis Ubuntu 22 e Ubuntu-24.04 usam. Para voltar, troque o `colorScheme` do perfil:
+
+| Perfil | Agora | Antes |
+|---|---|---|
+| Ubuntu-26-Matrix e Ubuntu ZSH Quick Term | `Matrix`: fundo `#03150A`, cursor `#00FF41`, seleção `#0F4A24` | `Ubuntu 22`: fundo `#2A0A20`, cursor `#F78FC4`, seleção `#512043` |
+| Ubuntu-26-Batcave | `Batcave`: fundo `#0D0D0F`, cursor `#C9D1DC`, seleção `#33373F` | `Ubuntu 24`: fundo `#011627`, cursor `#80A4C2`, seleção `#1D3B53` |
+
+As outras cores são iguais nos quatro esquemas.
+
 
 **Aplicar** (faça backup do atual antes):
 
@@ -305,7 +317,7 @@ Um desenho por instância do WSL, mostrado antes do banner, para saber na hora q
 | Instância | Desenho |
 |---|---|
 | nome com `Matrix` | chuva de código e o letreiro MATRIX (~2,5 s) |
-| nome com `Batcave` | o morcego abrindo as asas (~0,7 s) |
+| nome com `Batcave` | silhueta do morcego revelada por um relâmpago (~1,6 s) |
 | qualquer outra | nada |
 
 - Qualquer tecla pula a animação.
