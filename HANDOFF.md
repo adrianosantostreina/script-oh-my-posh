@@ -1,12 +1,14 @@
 # Handoff — script-oh-my-posh
 
-Última atualização: 24/10/2026. Este arquivo descreve **onde estamos e o que falta**; o que mudou está nos commits e no README.
+Última atualização: 16/12/2026. Este arquivo descreve **onde estamos e o que falta**; o que mudou está nos commits e no README.
 
 ## Onde paramos
 
 Personalização completa de terminais do Adriano, publicada até a release **v1.5.0** (`master` sincronizada com o `origin` no commit `91f65dd`): temas Oh My Posh `adriano` e `adriano-compact`, banner `scripts/info.sh` (WSL, VPS, Git Bash, PowerShell, CMD), backup do Windows Terminal, painel lateral `scripts/painel.sh` (Git Bash) e tmux com barra de status (Ubuntu e VPS). O usuário testou e aprovou: temas, banner nos três shells do Windows e painel (primeira ação). Ficou sem ver ao vivo, de minha parte: a ação "tela cheia" do painel e as larguras 20% / 11%, que são estimativas.
 
 **O repositório só guarda o código.** O que está *instalado* em cada máquina (abaixo) não vem do `git pull`; se mudar um script, é preciso reinstalar nos destinos.
+
+**16/12/2026:** os Ubuntu 22 e 24.04 foram migrados para duas instâncias 26.04, `Ubuntu-26-Matrix` (usuário `neo`) e `Ubuntu-26-Batcave` (usuário `batman`). Tema, banner e tmux foram junto e abrem certo. O `settings.json` do Windows Terminal ganhou os dois perfis, com as cores do 22 e do 24, e o `Hermes-Ensaio` saiu. Detalhes da migração no `HANDOFF.md` do projeto `ASA-WSL` (fora deste repositório).
 
 ## Onde cada coisa está instalada (estado fora do repositório)
 
@@ -16,8 +18,8 @@ Personalização completa de terminais do Adriano, publicada até a release **v1
 | Windows, `~/.bashrc` (Git Bash) | bloco do Oh My Posh + chamada do `info.sh` (flag `INFO_BANNER_FEITO`: uma vez por terminal) |
 | Windows Terminal `settings.json` | cópia no repo em `windows-terminal/`; ícones do Ubuntu em `LocalState\icons` (**não** estão no repo, são da Canonical; README ensina a copiar); perfil CMD roda o banner via `commandline` |
 | `~/.ssh/config` (Windows) | alias `vps` com chave sem passphrase. **Não vai para o repo** (tem o IP; repo é público) |
-| WSL Ubuntu 22 | `~/.bashrc` e `~/.zshrc` (zsh usa `quick-term` como tema completo), `~/.profile` já chamava `~/scripts/info.sh` (linha do autor), `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
-| WSL Ubuntu 24.04 | `~/.bashrc`, chamada do banner no `~/.profile`, `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
+| WSL Ubuntu-26-Matrix (igual no Ubuntu 22 antigo) | `~/.bashrc` e `~/.zshrc` (zsh usa `quick-term` como tema completo), `~/.profile` já chamava `~/scripts/info.sh` (linha do autor), `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
+| WSL Ubuntu-26-Batcave (igual no Ubuntu 24.04 antigo) | `~/.bashrc`, chamada do banner no `~/.profile`, `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
 | VPS Hostinger (acesso: skill `vps-hostinger`, alias `ssh vps`) | clone em `~/script-oh-my-posh` (atualiza com `git pull`), bloco de largura no `~/.bashrc` (`snippets/oh-my-posh-servidor.sh`), chamada do banner no `~/.profile`, `~/scripts/info.sh` e `tmux-status.sh` (cópias), tmux 3.1c instalado (+ `libevent`), `~/.tmux.conf` |
 
 Windows chama o `info.sh` **direto do repo** (`D:\6. Meus Projetos Pessoais\script-oh-my-posh`); Ubuntu/VPS usam **cópias** — redeploy com `bash -c 'cat > ~/scripts/info.sh' < arquivo` (conferir hash com `md5sum`).
@@ -37,7 +39,7 @@ Windows chama o `info.sh` **direto do repo** (`D:\6. Meus Projetos Pessoais\scri
 
 1. **Retomada (usuário volta amanhã):** perguntar se o painel (20% / 11%) ficou bom nos dois tamanhos de janela e se o tmux agradou.
 2. **Opcional, ainda não decidido:** fazer o tmux abrir sozinho no Ubuntu e/ou na VPS (`tmux new -A -s main` no `.profile`). O usuário não pediu; foi só oferecido. Recomendado só para a VPS (sessão sobrevive a queda de conexão).
-3. Este commit de handoff está **só local** (sem push, a pedido do comando). Subir com `/asa:push` ou `git push` quando o usuário quiser.
+3. Quando o Ubuntu 22 e o 24.04 antigos forem removidos, tirar os perfis deles do Windows Terminal e atualizar a cópia em `windows-terminal/`.
 
 ## Armadilhas
 
@@ -45,6 +47,7 @@ Windows chama o `info.sh` **direto do repo** (`D:\6. Meus Projetos Pessoais\scri
 - Git Bash converte argumentos que começam com `/` (ex.: `tasklist /FO` vira caminho): usar `//FO`. Já `MSYS_NO_PATHCONV=1` quebra programas nativos do Windows que recebem caminho `/d/...`.
 - `date +%Z` vem vazio no Git Bash: usar `%z`.
 - `oh-my-posh init pwsh` imprime caminho `/c/Users/...` quando o ambiente herdado é do Git Bash (MSYS). É **artefato do ambiente de teste**; no PowerShell real funciona (o `atomic` stock falha igual). Não "corrigir".
+- As teclas `Ctrl+Shift+1` a `9` seguem a ordem de `profiles.list`: incluir ou remover um perfil visível muda os números seguintes.
 - O Windows Terminal **reescreve o `settings.json`** (chaves em ordem alfabética) e o usuário também edita pela interface: reler o arquivo antes de editar.
 - Repo é **público**: nunca commitar IP, `~/.ssh/config`, chaves nem tokens (há varredura antes de cada commit). Ícones da Canonical também ficam de fora.
 - No tmux, com mouse ligado, copiar no Windows Terminal exige `Shift` ao arrastar.
@@ -64,6 +67,6 @@ Windows Terminal: `Get-Content settings.json -Raw | ConvertFrom-Json` valida o J
 
 ## Branch e sincronização
 
-`master`, árvore limpa, sincronizada com `origin/master` em `91f65dd` (release **v1.5.0**; anteriores v1.0.0 a v1.4.0). Este handoff será o único commit à frente do remoto.
+`master` sincronizada com `origin/master`. Última release: **v1.5.0** (anteriores v1.0.0 a v1.4.0).
 
 O repositório `Claude Code Right Panel`, onde a sessão foi aberta, **não foi tocado** nesta sessão (as alterações pendentes dele já existiam no início).

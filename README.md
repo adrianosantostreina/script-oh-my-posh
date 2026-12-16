@@ -120,7 +120,7 @@ Resumo do ambiente que aparece ao abrir o terminal (WSL, VPS ou Windows/Git Bash
 ```
 WSL - Adriano Santos Treinamentos
 ────────────────────────────────────────────────────────
-Usuário       ubuntu22@adrianosantospro
+Usuário       neo@adrianosantospro
 Data          24/10/2026  01:27:50 (-03)
 Disco (/)     ░░░░░░░░░░ 3%  22G de 1007G, 935G livres
 RAM           ░░░░░░░░░░ 4%  740M de 15G, 14G disponíveis
@@ -197,14 +197,15 @@ Backup da configuração em [`windows-terminal/settings.json`](windows-terminal/
 
 | Perfil | Fundo | Observação |
 |--------|-------|------------|
-| Ubuntu 22 e Ubuntu ZSH Quick Term | rosa-escuro `#2A0A20` | mesma distro, mesma cor |
-| Ubuntu-24.04 | azul-noite `#011627` | |
+| Ubuntu-26-Matrix, Ubuntu ZSH Quick Term e Ubuntu 22 | rosa-escuro `#2A0A20` | a Matrix recebeu os dados do Ubuntu 22; o ZSH abre na Matrix |
+| Ubuntu-26-Batcave e Ubuntu-24.04 | azul-noite `#011627` | a Batcave recebeu os dados do Ubuntu 24.04 |
 | Windows PowerShell | azul `#153369` | |
 | Prompt de comando (CMD) | carvão `#0C0C0C` | roda o banner `info.sh` ao abrir |
 | VPS Hostinger | vermelho-escuro `#2E0B0B` | `ssh vps`; vermelho para lembrar que é produção |
 
 - Opacidade **93** em todos os perfis, fonte **3270 Nerd Font Mono** 16.
-- Menu da seta para baixo: Git Bash, Ubuntu 22, Ubuntu-24.04, Ubuntu ZSH, Hermes-Ensaio, separador, **VPS Hostinger**, separador, PowerShell, CMD e o restante.
+- Menu da seta para baixo: Git Bash, Git Bash + Painel (as duas ações), Ubuntu-26-Matrix, Ubuntu-26-Batcave, Ubuntu ZSH, Ubuntu 22, Ubuntu-24.04, separador, **VPS Hostinger**, separador, PowerShell, CMD e o restante.
+- Atalhos `Ctrl+Shift+1` a `9`: seguem a ordem dos perfis em `profiles.list`, não a do menu. Matrix é o 4, Batcave o 7 e VPS o 9.
 - Paleta Night Owl em todos os esquemas (`schemes` no arquivo).
 
 **Aplicar** (faça backup do atual antes):
@@ -267,11 +268,11 @@ Mais memória
 O Windows Terminal não tem barra de status, mas o **tmux** tem uma de verdade, embaixo, dentro do terminal Linux:
 
 ```
- main  ubuntu22@adrianosantospro   1:bash                          cpu 0% ram 4% disco 3% load 0.00  24/10 02:11
+ main  neo@adrianosantospro   1:bash                               cpu 0% ram 4% disco 3% load 0.00  24/10 02:11
 ```
 
 - Esquerda: sessão, `usuario@host` e as janelas. Direita: CPU, RAM e disco (verde/amarelo/vermelho), load e hora. Paleta Night Owl.
-- Compatível com tmux 3.1 a 3.4 (Debian 11, Ubuntu 22 e 24).
+- Compatível com tmux 3.1 a 3.6 (Debian 11, Ubuntu 22, 24 e 26).
 
 **Instalar:**
 
@@ -282,7 +283,7 @@ cp ~/script-oh-my-posh/tmux/tmux.conf ~/.tmux.conf
 # se o tmux nao estiver instalado:  sudo apt install tmux      (na VPS, como root: apt-get install -y --no-install-recommends tmux)
 ```
 
-Testado em tmux 3.1c (Debian 11, VPS), 3.2a (Ubuntu 22) e 3.4 (Ubuntu 24).
+Testado em tmux 3.1c (Debian 11, VPS), 3.2a (Ubuntu 22) e 3.4 (Ubuntu 24). No 3.6 (Ubuntu 26), o arquivo carrega sem erro.
 
 **Usar:** `tmux` abre uma sessão; `tmux new -A -s main` abre ou reata a sessão "main" (útil na VPS: a sessão sobrevive se a conexão cair); `Ctrl+b d` desanexa.
 
