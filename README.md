@@ -131,7 +131,10 @@ Rede          eth0    ↓    212 B/s   ↑      0 B/s
 - Título mostra **WSL** ou **VPS** automaticamente.
 - Só usa `/proc`, `df`, `free`, `uptime` e `awk` (não precisa do `sysstat`/`sar`).
 - Fica em **silêncio** fora de terminal interativo (`bash -lc`, tarefas do VS Code, `ssh host comando`). Para forçar: `info.sh -f`.
-- Leva ~2 s, que é a janela de medição de CPU e rede.
+- Leva ~0,3 s no Linux e ~1 s no Git Bash. CPU e rede são medidas no começo e no fim do script, e o que é lento (Docker, GPU, versões) corre em paralelo.
+- **Nas instâncias Matrix e Batcave** (mesma regra do `abertura.sh`), o título e as cores seguem o tema e aparecem mais duas partes:
+  - **Serviços:** containers do Docker que publicam porta, `●` ligado e `○` parado.
+  - **Alerta:** só quando há problema: disco do Linux (85%), C: do Windows (90%), memória (85%), serviço com falha, atualizações pendentes ou reinício pendente.
 
 **Instalar** (Ubuntu/WSL ou VPS):
 
@@ -316,12 +319,19 @@ Um desenho por instância do WSL, mostrado antes do banner, para saber na hora q
 
 | Instância | Desenho |
 |---|---|
-| nome com `Matrix` | chuva de código e o letreiro MATRIX (~2,5 s) |
-| nome com `Batcave` | silhueta do morcego revelada por um relâmpago (~1,6 s) |
+| nome com `Matrix` | chuva de código e o letreiro MATRIX (~2 s) |
+| nome com `Batcave` | o morcego em aço, revelado por um relâmpago (~1,3 s) |
 | qualquer outra | nada |
 
 - Qualquer tecla pula a animação.
-- Na Batcave, o script pergunta ao terminal a cor de fundo (OSC 11) para a névoa se dissolver nela. Sem resposta, assume o preto do esquema `Batcave`.
+- Uma frase dos filmes é sorteada a cada abertura (listas `FRASES_matrix` e `FRASES_batcave` no script).
+- `BATMAN_COR=vermelho` ou `BATMAN_COR=bronze` troca a cor do morcego.
+- **Comandos `matrix` e `batsinal`:** o desenho ocupa a janela inteira até uma tecla ser apertada. São links para o mesmo script:
+
+  ```bash
+  sudo ln -s ~/scripts/abertura.sh /usr/local/bin/matrix
+  sudo ln -s ~/scripts/abertura.sh /usr/local/bin/batsinal
+  ```
 - `ABERTURA=fixa` mostra só o desenho, sem animação; `ABERTURA=nao` desliga. Coloque o `export` no `~/.profile`, antes da chamada.
 - No VS Code sai sem animação; no tmux e fora de terminal interativo não aparece.
 - Para ver em qualquer lugar: `abertura.sh matrix` ou `abertura.sh batcave`.

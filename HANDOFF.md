@@ -10,7 +10,9 @@ Personalização completa de terminais do Adriano, publicada até a release **v1
 
 **16/12/2026:** os Ubuntu 22 e 24.04 foram migrados para duas instâncias 26.04, `Ubuntu-26-Matrix` (usuário `neo`) e `Ubuntu-26-Batcave` (usuário `batman`). Tema, banner e tmux foram junto e abrem certo. O `settings.json` do Windows Terminal ganhou os dois perfis, com as cores do 22 e do 24, e o `Hermes-Ensaio` saiu. Detalhes da migração no `HANDOFF.md` do projeto `ASA-WSL` (fora deste repositório).
 
-No mesmo dia entrou a abertura por instância (`scripts/abertura.sh`, instalada como **cópia** em `~/scripts/` da Matrix e da Batcave e chamada no `~/.profile` antes do `info.sh`): chuva de código na Matrix (aprovada pelo Adriano) e silhueta do morcego com relâmpago na Batcave, a partir do logo que ele enviou.
+No mesmo dia entrou a abertura por instância (`scripts/abertura.sh`, instalada como **cópia** em `~/scripts/` da Matrix e da Batcave e chamada no `~/.profile` antes do `info.sh`): chuva de código na Matrix (aprovada pelo Adriano) e morcego em aço com relâmpago na Batcave, a partir do logo que ele enviou.
+
+Em 17/12/2026: frase sorteada, banner no tema, painel de serviços, alertas e os comandos `matrix` e `batsinal`. A névoa em volta do morcego foi retirada porque o Adriano não gostou. O banner ficou mais rápido (Linux de 2,2 s para 0,3 s; Git Bash de 2,4 s para ~1 s). A VPS ainda tem a cópia antiga do `info.sh`. **Push combinado para o final, depois de o Adriano aprovar o morcego sem névoa.**
 
 ## Onde cada coisa está instalada (estado fora do repositório)
 
