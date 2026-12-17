@@ -1,6 +1,6 @@
 # Handoff — script-oh-my-posh
 
-Última atualização: 16/12/2026. Este arquivo descreve **onde estamos e o que falta**; o que mudou está nos commits e no README.
+Última atualização: 17/12/2026. Este arquivo descreve **onde estamos e o que falta**; o que mudou está nos commits e no README.
 
 ## Onde paramos
 
@@ -14,6 +14,8 @@ No mesmo dia entrou a abertura por instância (`scripts/abertura.sh`, instalada 
 
 Em 17/12/2026: frase sorteada, banner no tema, painel de serviços, alertas e os comandos `matrix` e `batsinal`. A névoa em volta do morcego foi retirada porque o Adriano não gostou. O banner ficou mais rápido (Linux de 2,2 s para 0,3 s; Git Bash de 2,4 s para ~1 s). A VPS ainda tem a cópia antiga do `info.sh`. O Adriano aprovou o morcego em aço (padrão) e gostou também do vermelho e do bronze (`BATMAN_COR`).
 
+Ainda em 17/12/2026, o Ubuntu 22 e o 24.04 antigos foram removidos do WSL, e os perfis deles saíram do Windows Terminal e da cópia em `windows-terminal/`. A VPS passou para `Ctrl+Shift+8`. Os esquemas de cor `Ubuntu 22` e `Ubuntu 24` ficaram no arquivo para poder voltar às cores antigas.
+
 ## Onde cada coisa está instalada (estado fora do repositório)
 
 | Local | O que tem |
@@ -22,8 +24,8 @@ Em 17/12/2026: frase sorteada, banner no tema, painel de serviços, alertas e os
 | Windows, `~/.bashrc` (Git Bash) | bloco do Oh My Posh + chamada do `info.sh` (flag `INFO_BANNER_FEITO`: uma vez por terminal) |
 | Windows Terminal `settings.json` | cópia no repo em `windows-terminal/`; ícones do Ubuntu em `LocalState\icons` (**não** estão no repo, são da Canonical; README ensina a copiar); perfil CMD roda o banner via `commandline` |
 | `~/.ssh/config` (Windows) | alias `vps` com chave sem passphrase. **Não vai para o repo** (tem o IP; repo é público) |
-| WSL Ubuntu-26-Matrix (igual no Ubuntu 22 antigo) | `~/.bashrc` e `~/.zshrc` (zsh usa `quick-term` como tema completo), `~/.profile` já chamava `~/scripts/info.sh` (linha do autor), `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
-| WSL Ubuntu-26-Batcave (igual no Ubuntu 24.04 antigo) | `~/.bashrc`, chamada do banner no `~/.profile`, `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
+| WSL Ubuntu-26-Matrix | `~/.bashrc` e `~/.zshrc` (zsh usa `quick-term` como tema completo), `~/.profile` já chamava `~/scripts/info.sh` (linha do autor), `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
+| WSL Ubuntu-26-Batcave | `~/.bashrc`, chamada do banner no `~/.profile`, `~/scripts/info.sh` e `tmux-status.sh` (**cópias**), `~/.tmux.conf` |
 | VPS Hostinger (acesso: skill `vps-hostinger`, alias `ssh vps`) | clone em `~/script-oh-my-posh` (atualiza com `git pull`), bloco de largura no `~/.bashrc` (`snippets/oh-my-posh-servidor.sh`), chamada do banner no `~/.profile`, `~/scripts/info.sh` e `tmux-status.sh` (cópias), tmux 3.1c instalado (+ `libevent`), `~/.tmux.conf` |
 
 Windows chama o `info.sh` **direto do repo** (`D:\6. Meus Projetos Pessoais\script-oh-my-posh`); Ubuntu/VPS usam **cópias** — redeploy com `bash -c 'cat > ~/scripts/info.sh' < arquivo` (conferir hash com `md5sum`).
@@ -43,7 +45,6 @@ Windows chama o `info.sh` **direto do repo** (`D:\6. Meus Projetos Pessoais\scri
 
 1. **Retomada (usuário volta amanhã):** perguntar se o painel (20% / 11%) ficou bom nos dois tamanhos de janela e se o tmux agradou.
 2. **Opcional, ainda não decidido:** fazer o tmux abrir sozinho no Ubuntu e/ou na VPS (`tmux new -A -s main` no `.profile`). O usuário não pediu; foi só oferecido. Recomendado só para a VPS (sessão sobrevive a queda de conexão).
-3. Quando o Ubuntu 22 e o 24.04 antigos forem removidos, tirar os perfis deles do Windows Terminal e atualizar a cópia em `windows-terminal/`.
 
 ## Armadilhas
 

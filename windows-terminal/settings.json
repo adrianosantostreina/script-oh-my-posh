@@ -140,16 +140,6 @@
             "type": "profile"
         },
         {
-            "icon": null,
-            "profile": "{51855cb2-8cce-5362-8f54-464b92b32386}",
-            "type": "profile"
-        },
-        {
-            "icon": null,
-            "profile": "{8727b1be-e6fa-5826-8d0b-7aea1cb5e604}",
-            "type": "profile"
-        },
-        {
             "type": "separator"
         },
         {
@@ -251,15 +241,6 @@
                 "source": "Microsoft.WSL"
             },
             {
-                "colorScheme": "Ubuntu 22",
-                "guid": "{51855cb2-8cce-5362-8f54-464b92b32386}",
-                "hidden": false,
-                "icon": "ms-appdata:///local/icons/ubuntu.png",
-                "name": "Ubuntu 22",
-                "opacity": 93,
-                "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc"
-            },
-            {
                 "colorScheme": "VPS",
                 "commandline": "ssh vps",
                 "guid": "{6e27e5e4-73a2-4e8f-8a88-ddc9c8f43bac}",
@@ -268,15 +249,6 @@
                 "name": "VPS Hostinger",
                 "suppressApplicationTitle": true,
                 "tabTitle": "VPS"
-            },
-            {
-                "colorScheme": "Ubuntu 24",
-                "guid": "{8727b1be-e6fa-5826-8d0b-7aea1cb5e604}",
-                "hidden": false,
-                "icon": "ms-appdata:///local/icons/ubuntu-24.04.png",
-                "name": "Ubuntu-24.04",
-                "opacity": 93,
-                "source": "Microsoft.WSL"
             },
             {
                 "guid": "{e1096430-98d4-55b4-9774-9ae0b79db834}",

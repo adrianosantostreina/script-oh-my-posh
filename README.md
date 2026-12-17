@@ -201,19 +201,17 @@ Backup da configuração em [`windows-terminal/settings.json`](windows-terminal/
 | Perfil | Fundo | Observação |
 |--------|-------|------------|
 | Ubuntu-26-Matrix e Ubuntu ZSH Quick Term | verde-escuro `#03150A` | o ZSH abre na Matrix |
-| Ubuntu 22 | rosa-escuro `#2A0A20` | instância antiga |
 | Ubuntu-26-Batcave | preto `#0D0D0F` | |
-| Ubuntu-24.04 | azul-noite `#011627` | instância antiga |
 | Windows PowerShell | azul `#153369` | |
 | Prompt de comando (CMD) | carvão `#0C0C0C` | roda o banner `info.sh` ao abrir |
 | VPS Hostinger | vermelho-escuro `#2E0B0B` | `ssh vps`; vermelho para lembrar que é produção |
 
 - Opacidade **93** em todos os perfis, fonte **3270 Nerd Font Mono** 16.
-- Menu da seta para baixo: Git Bash, Git Bash + Painel (as duas ações), Ubuntu-26-Matrix, Ubuntu-26-Batcave, Ubuntu ZSH, Ubuntu 22, Ubuntu-24.04, separador, **VPS Hostinger**, separador, PowerShell, CMD e o restante.
-- Atalhos `Ctrl+Shift+1` a `9`: seguem a ordem dos perfis em `profiles.list`, não a do menu. Matrix é o 4, Batcave o 7 e VPS o 9.
+- Menu da seta para baixo: Git Bash, Git Bash + Painel (as duas ações), Ubuntu-26-Matrix, Ubuntu-26-Batcave, Ubuntu ZSH, separador, **VPS Hostinger**, separador, PowerShell, CMD e o restante.
+- Atalhos `Ctrl+Shift+1` a `9`: seguem a ordem dos perfis em `profiles.list`, não a do menu. Matrix é o 4, Batcave o 7 e VPS o 8.
 - Paleta Night Owl em todos os esquemas (`schemes` no arquivo).
 
-**Cores anteriores da Matrix e da Batcave** (trocadas em 16/12/2026). Os esquemas antigos continuam no arquivo, porque os perfis Ubuntu 22 e Ubuntu-24.04 usam. Para voltar, troque o `colorScheme` do perfil:
+**Cores anteriores da Matrix e da Batcave** (trocadas em 16/12/2026). Os esquemas antigos (`Ubuntu 22` e `Ubuntu 24`) continuam no arquivo só para isso. Para voltar, troque o `colorScheme` do perfil:
 
 | Perfil | Agora | Antes |
 |---|---|---|
