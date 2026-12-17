@@ -12,7 +12,7 @@ Personalização completa de terminais do Adriano, publicada até a release **v1
 
 No mesmo dia entrou a abertura por instância (`scripts/abertura.sh`, instalada como **cópia** em `~/scripts/` da Matrix e da Batcave e chamada no `~/.profile` antes do `info.sh`): chuva de código na Matrix (aprovada pelo Adriano) e morcego em aço com relâmpago na Batcave, a partir do logo que ele enviou.
 
-Em 17/12/2026: frase sorteada, banner no tema, painel de serviços, alertas e os comandos `matrix` e `batsinal`. A névoa em volta do morcego foi retirada porque o Adriano não gostou. O banner ficou mais rápido (Linux de 2,2 s para 0,3 s; Git Bash de 2,4 s para ~1 s). A VPS ainda tem a cópia antiga do `info.sh`. **Push combinado para o final, depois de o Adriano aprovar o morcego sem névoa.**
+Em 17/12/2026: frase sorteada, banner no tema, painel de serviços, alertas e os comandos `matrix` e `batsinal`. A névoa em volta do morcego foi retirada porque o Adriano não gostou. O banner ficou mais rápido (Linux de 2,2 s para 0,3 s; Git Bash de 2,4 s para ~1 s). A VPS ainda tem a cópia antiga do `info.sh`. O Adriano aprovou o morcego em aço (padrão) e gostou também do vermelho e do bronze (`BATMAN_COR`).
 
 ## Onde cada coisa está instalada (estado fora do repositório)
 
